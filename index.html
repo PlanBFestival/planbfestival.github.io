@@ -76,6 +76,10 @@ summary { cursor: pointer; padding: 15px 18px; font-weight: 700; list-style-posi
 details p { padding: 0 18px 16px; margin: 0; }
 
 /* form */
+.signup-box { background: var(--card); padding: clamp(18px, 3vw, 32px); border-top: 4px solid var(--yellow); }
+.signup-box p:last-child { margin-bottom: 0; }
+.btn.big { background: var(--yellow); color: var(--ink); border-color: var(--yellow); font-size: 18px; padding: 20px 26px; }
+.btn.big:hover { background: var(--pale); border-color: var(--pale); }
 form { background: var(--card); padding: clamp(18px, 3vw, 32px); display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
 .f { display: flex; flex-direction: column; gap: 6px; }
 .f.wide { grid-column: 1 / -1; }
@@ -151,7 +155,7 @@ footer p { max-width: none; margin: 0 0 8px; }
 <section id="how">
   <h2>How it works</h2>
   <ol class="steps">
-    <li><time>Now</time><span>Sign-ups are open. The form below takes about two minutes.</span></li>
+    <li><time>Now</time><span>Sign-ups are open. The form takes about two minutes.</span></li>
     <li><time>Jan 17</time><span>Sign-ups close.</span></li>
     <li><time>Jan 25</time><span>Have your demo build sent to Steam review by this date. Reviews are slow right now, so leave room.</span></li>
     <li><time>Feb 8</time><span>The full lineup goes public and I send it to press and creators.</span></li>
@@ -174,26 +178,11 @@ footer p { max-width: none; margin: 0 0 8px; }
 
 <section id="signup">
   <h2>Sign up your demo</h2>
-  <form id="f" novalidate>
-    <div class="f"><label for="title">Game title</label><input id="title" name="title" type="text" required maxlength="120" autocomplete="off"></div>
-    <div class="f"><label for="url">Steam store page URL</label><input id="url" name="url" type="url" required placeholder="https://store.steampowered.com/app/..." inputmode="url"></div>
-    <div class="f"><label for="demo">Demo status</label>
-      <select id="demo" name="demo" required><option value="">Choose one</option><option>Live on Steam</option><option>In Steam review</option><option>Not submitted yet</option></select></div>
-    <div class="f"><label for="release">Planned release</label>
-      <select id="release" name="release" required><option value="">Choose one</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027 or later</option><option>Not announced</option></select></div>
-    <div class="f"><label for="nf">Were you registered for the February 2027 Next Fest?</label>
-      <select id="nf" name="nf" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></div>
-    <div class="f"><label for="stream">Will you livestream during the week?</label>
-      <select id="stream" name="stream"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
-    <div class="f wide"><label for="pitch">One-sentence pitch</label><textarea id="pitch" name="pitch" required maxlength="140" rows="2"></textarea><span class="hint">Up to 140 characters. It goes next to your game in the lineup.</span></div>
-    <div class="f"><label for="tags">Genres or tags</label><input id="tags" name="tags" type="text" maxlength="80" placeholder="up to three"></div>
-    <div class="f"><label for="studio">Studio and country</label><input id="studio" name="studio" type="text" maxlength="120" placeholder="optional"></div>
-    <div class="f wide"><label for="email">Contact e-mail</label><input id="email" name="email" type="email" required autocomplete="email"><span class="hint">Used only to run the event and to write to you about it. Sign-ups are stored in Google Forms.</span></div>
-    <div class="f wide check"><input id="ok" name="ok" type="checkbox" required><label for="ok">I agree to my game being listed in the Plan B Festival lineup, on this site and on the event page on Steam if Valve approves it.</label></div>
-    <div class="hp" aria-hidden="true"><label for="site">Leave this empty</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
-    <button class="btn" type="submit" id="send">Send sign-up</button>
-    <div class="msg" id="msg" role="status" aria-live="polite"></div>
-  </form>
+  <div class="signup-box">
+    <p>Sign-ups go through a Google Form. It takes about two minutes. Have these ready: your Steam store page link, a one-sentence pitch (up to 140 characters) and a contact e-mail.</p>
+    <p><a class="btn big" href="https://docs.google.com/forms/d/e/1FAIpQLSfhOB27lK4OFkC3yspQK0sgIO91xFxgLccp6WA8ccpwMNjPiA/viewform" target="_blank" rel="noopener">Open the sign-up form</a></p>
+    <p class="hint">Your details are used only to run the event and to write to you about it.</p>
+  </div>
 </section>
 
 <section id="discord">
@@ -222,39 +211,5 @@ footer p { max-width: none; margin: 0 0 8px; }
   </div>
 </footer>
 
-<script>
-// Sign-ups are posted to a Google Form.
-var FORM = {
-  action: "https://docs.google.com/forms/d/e/1FAIpQLSfhOB27lK4OFkC3yspQK0sgIO91xFxgLccp6WA8ccpwMNjPiA/formResponse",
-  entry: { title: 1385711072, url: 1871400644, demo: 1694704135, release: 136011535, nf: 1256786793,
-           pitch: 1063772207, tags: 2139932559, email: 515672796, studio: 1807967777, ok: 1895017845, stream: 1303717734 }
-};
-(function () {
-  var f = document.getElementById("f"), msg = document.getElementById("msg"), btn = document.getElementById("send");
-  function show(kind, text) { msg.className = "msg " + kind; msg.textContent = text; }
-  f.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (f.site.value) { return; }
-    var steam = /^https?:\/\/store\.steampowered\.com\/app\/\d+/i;
-    if (!f.checkValidity()) { show("err", "Something is missing. Check the fields marked by your browser and try again."); f.reportValidity(); return; }
-    if (!steam.test(f.url.value.trim())) { show("err", "The store link should look like https://store.steampowered.com/app/123456/"); f.url.focus(); return; }
-    var data = new URLSearchParams();
-    Object.keys(FORM.entry).forEach(function (k) {
-      var v = k === "ok" ? "Yes" : (f[k].value || "").trim();
-      if (v) { data.append("entry." + FORM.entry[k], v); }
-    });
-    btn.disabled = true; btn.textContent = "Sending...";
-    fetch(FORM.action, { method: "POST", mode: "no-cors", body: data })
-      .then(function () {
-        f.reset(); btn.disabled = false; btn.textContent = "Send sign-up";
-        show("ok", "Got it, thank you. I'll write to you from planbfestival2027@gmail.com. If you hear nothing within a few days, e-mail me there. News and questions: discord.gg/y2Nup2UNYj");
-      })
-      .catch(function () {
-        btn.disabled = false; btn.textContent = "Send sign-up";
-        show("err", "That didn't go through. Try again in a moment, or e-mail planbfestival2027@gmail.com.");
-      });
-  });
-})();
-</script>
 </body>
 </html>
