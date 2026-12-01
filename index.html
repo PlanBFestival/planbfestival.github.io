@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan B Festival: demos are welcome next door</title>
+<meta name="description" content="A community week of demos for upcoming games on Steam, February 22 to March 1, 2027. Free to join. Unofficial, not affiliated with Valve.">
+<meta property="og:title" content="Plan B Festival: demos are welcome next door">
+<meta property="og:description" content="A community week of demos for upcoming games on Steam, February 22 to March 1, 2027. Free to join. Sign-ups are open.">
+<meta property="og:image" content="https://planbfestival.github.io/img/og_cover.png">
+<meta property="og:url" content="https://planbfestival.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+@font-face { font-family: "Roboto Mono"; src: url("fonts/RobotoMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Roboto Mono"; src: url("fonts/RobotoMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root {
+  --block: #1b1818; --ink: #1b1818; --pale: #fff496; --yellow: #f7c918; --amber: #d48c0e;
+  --night: #15171c; --card: #1f2229; --line: #343844; --text: #efeadb; --mute: #a9a594;
+  --u: min(10.4vw, 92px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--text); font: 400 17px/1.6 "Roboto Mono", ui-monospace, Consolas, monospace; -webkit-text-size-adjust: 100%; }
+a { color: var(--yellow); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--pale); outline-offset: 2px; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; color: var(--ink);
+  background: linear-gradient(112deg, #1e222a 0%, #d48c0e 26%, #f7c918 60%, #fff6a0 100%); }
+.hero::before { content: ""; position: absolute; inset: 0; opacity: .9; background-size: 720px 480px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='480'%3E%3Cg fill='%23fff' fill-opacity='.17'%3E%3Crect x='40' y='0' width='120' height='120'/%3E%3Crect x='400' y='120' width='120' height='120'/%3E%3Crect x='160' y='360' width='120' height='120'/%3E%3Crect x='640' y='240' width='120' height='120'/%3E%3C/g%3E%3Cg fill='%2314181e' fill-opacity='.2'%3E%3Crect x='520' y='0' width='120' height='120'/%3E%3Crect x='40' y='240' width='120' height='120'/%3E%3Crect x='280' y='240' width='120' height='120'/%3E%3C/g%3E%3Cg fill='%23fffabe' fill-opacity='.28'%3E%3Crect x='280' y='0' width='120' height='120'/%3E%3Crect x='520' y='360' width='120' height='120'/%3E%3C/g%3E%3C/svg%3E"); }
+.hero-in { position: relative; max-width: 1180px; margin: 0 auto; padding: clamp(40px, 8vw, 96px) 22px clamp(56px, 8vw, 104px); display: flex; flex-wrap: wrap; align-items: flex-end; gap: calc(var(--u) * .45) calc(var(--u) * .5); }
+.lockup { position: relative; width: calc(var(--u) * 8.2); height: calc(var(--u) * 2.61); flex: none; margin: 0; }
+.lockup .row { position: absolute; display: flex; height: var(--u); background: var(--block); color: #fff; font-size: calc(var(--u) * .5376); line-height: var(--u); font-weight: 400; }
+.lockup .row span { width: var(--u); text-align: center; }
+.lockup .top { left: calc(var(--u) * 1.27); top: calc(var(--u) * .17); }
+.lockup .bot { left: calc(var(--u) * .2); top: calc(var(--u) * 1.17); }
+.lockup .strip { position: absolute; left: calc(var(--u) * .2); top: calc(var(--u) * 2.17); width: calc(var(--u) * 8); height: calc(var(--u) * .44); background: var(--pale); color: var(--ink); font-weight: 700; font-style: italic; font-size: calc(var(--u) * .2); line-height: calc(var(--u) * .44); letter-spacing: .3em; padding-left: calc(var(--u) * .22); white-space: nowrap; overflow: hidden; }
+.lockup .icon { position: absolute; left: 0; top: 0; width: var(--u); height: var(--u); background: #14161c; box-shadow: calc(var(--u) * .17) calc(var(--u) * .17) 0 var(--pale); }
+.lockup .icon::after { content: ""; position: absolute; left: 0; top: 100%; border-style: solid; border-color: transparent; border-width: 0 calc(var(--u) * .17) calc(var(--u) * .17) 0; border-right-color: var(--pale); }
+.lockup .icon::before { content: ""; position: absolute; left: 100%; top: 0; border-style: solid; border-color: transparent; border-width: 0 0 calc(var(--u) * .17) calc(var(--u) * .17); border-bottom-color: var(--pale); }
+.lockup .icon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.when { font-size: clamp(17px, calc(var(--u) * .3), 30px); line-height: 1.35; font-weight: 400; text-transform: uppercase; padding-bottom: calc(var(--u) * .5); }
+.when b { font-weight: 400; display: block; }
+.hero-text { flex-basis: 100%; max-width: 760px; }
+.hero-text p { margin: 0 0 22px; font-size: clamp(18px, 2.3vw, 23px); line-height: 1.45; font-weight: 700; }
+.btns { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn { display: inline-block; font: 700 16px/1 "Roboto Mono", monospace; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 17px 22px; border: 3px solid var(--block); background: var(--block); color: #fff; cursor: pointer; }
+.btn:hover { background: #000; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.ghost:hover { background: rgba(27, 24, 24, .12); }
+.hazard { height: 18px; background: repeating-linear-gradient(-45deg, var(--block) 0 14px, var(--yellow) 14px 28px); }
+
+/* sections */
+main { max-width: 1020px; margin: 0 auto; padding: 0 22px 40px; }
+section { padding: 58px 0 6px; }
+h2 { margin: 0 0 26px; display: inline-block; background: var(--pale); color: var(--ink); font-size: 15px; font-weight: 700; font-style: italic; letter-spacing: .32em; text-transform: uppercase; padding: 9px 16px 9px 18px; }
+p { margin: 0 0 16px; max-width: 70ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 26px; }
+.addr { display: inline-block; background: var(--block); border: 3px solid var(--yellow); color: var(--yellow); font-weight: 700; font-size: clamp(18px, 3.4vw, 26px); letter-spacing: .04em; text-decoration: none; padding: 14px 20px; overflow-wrap: anywhere; }
+.addr:hover { background: var(--yellow); color: var(--ink); }
+.tile { background: var(--card); border-top: 4px solid var(--yellow); padding: 18px 18px 16px; }
+.tile h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--yellow); font-weight: 700; }
+.tile p { margin: 0; font-size: 15.5px; line-height: 1.5; }
+.steps { list-style: none; margin: 0; padding: 0; border-left: 4px solid var(--yellow); }
+.steps li { display: grid; grid-template-columns: 150px 1fr; gap: 6px 18px; padding: 13px 0 13px 20px; border-bottom: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 0; }
+.steps time { color: var(--yellow); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+ul.rules { margin: 0; padding: 0; list-style: none; }
+ul.rules li { position: relative; padding: 9px 0 9px 30px; max-width: 72ch; }
+ul.rules li::before { content: ""; position: absolute; left: 0; top: 17px; width: 14px; height: 14px; background: var(--yellow); }
+details { background: var(--card); margin: 0 0 10px; }
+summary { cursor: pointer; padding: 15px 18px; font-weight: 700; list-style-position: inside; }
+details p { padding: 0 18px 16px; margin: 0; }
+
+/* form */
+form { background: var(--card); padding: clamp(18px, 3vw, 32px); display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+.f { display: flex; flex-direction: column; gap: 6px; }
+.f.wide { grid-column: 1 / -1; }
+label, legend { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--pale); }
+.hint { font-size: 13.5px; color: var(--mute); }
+input[type=text], input[type=url], input[type=email], select, textarea { width: 100%; font: 400 16px/1.4 "Roboto Mono", monospace; color: var(--text); background: var(--night); border: 2px solid var(--line); border-radius: 0; padding: 12px 12px; }
+input:focus, select:focus, textarea:focus { border-color: var(--yellow); }
+textarea { resize: vertical; min-height: 78px; }
+.check { flex-direction: row; align-items: flex-start; gap: 12px; }
+.check input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--yellow); flex: none; }
+.check label { letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 16px; color: var(--text); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.msg { grid-column: 1 / -1; padding: 16px 18px; font-weight: 700; display: none; }
+.msg.ok { display: block; background: var(--pale); color: var(--ink); }
+.msg.err { display: block; background: #5a1d1d; color: #fff; }
+form .btn { background: var(--yellow); color: var(--ink); border-color: var(--yellow); justify-self: start; }
+form .btn:hover { background: var(--pale); border-color: var(--pale); }
+form .btn[disabled] { opacity: .55; cursor: wait; }
+footer { border-top: 1px solid var(--line); margin-top: 56px; padding: 30px 22px 56px; color: var(--mute); font-size: 14px; }
+footer div { max-width: 1020px; margin: 0 auto; }
+footer p { max-width: none; margin: 0 0 8px; }
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  form { grid-template-columns: 1fr; }
+  .steps li { grid-template-columns: 1fr; }
+  .when { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <h1 class="lockup" aria-label="Plan B Festival. Demos are welcome next door.">
+      <span class="row top" aria-hidden="true"><span>P</span><span>L</span><span>A</span><span>N</span><span></span><span>B</span></span>
+      <span class="row bot" aria-hidden="true"><span>F</span><span>E</span><span>S</span><span>T</span><span>I</span><span>V</span><span>A</span><span>L</span></span>
+      <span class="strip" aria-hidden="true">DEMOS ARE WELCOME NEXT DOOR</span>
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><rect x="27" y="20" width="46" height="62" fill="none" stroke="#fff" stroke-width="5.5"/><polygon points="27,20 57,29 57,89 27,82" fill="#fff"/><circle cx="49" cy="58" r="3.6" fill="#14161c"/></svg>
+      </span>
+    </h1>
+    <p class="when"><b>Feb 22 - Mar 1, 2027</b><b>Starts 10 AM Pacific</b></p>
+    <div class="hero-text">
+      <p>Next Fest is closed for renovation. Demos are welcome next door.</p>
+      <div class="btns">
+        <a class="btn" href="#signup">Sign up your demo</a>
+        <a class="btn ghost" href="https://discord.gg/y2Nup2UNYj" rel="noopener">Join the Discord</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+    </div>
+  </div>
+  <div class="hazard" role="presentation"></div>
+</header>
+
+<main>
+
+<section id="what">
+  <h2>What happened</h2>
+  <p>Valve cancelled the February 2027 edition of Steam Next Fest. They say they need the time to catch up on build and demo reviews, and the next edition is in June. Fair enough, the place needed work.</p>
+  <p>But a lot of us had a demo planned for February 22. If your game launches in spring, June is too late, and a game that is already out can't join Next Fest at all.</p>
+  <p>So I'm opening a side door. Plan B Festival runs the exact week the February edition was supposed to happen: one lineup, every demo that had nowhere to go.</p>
+  <p>One demo on its own is easy to miss in a quiet week. A hundred of them in one place is an event people show up for. The more of us join, the better the chance each of us fills that wishlist.</p>
+  <div class="tiles">
+    <div class="tile"><h3>When</h3><p>February 22 to March 1, 2027. Doors open at 10 AM Pacific.</p></div>
+    <div class="tile"><h3>Cost</h3><p>Free. No fee, no discount, no exclusivity.</p></div>
+    <div class="tile"><h3>Who</h3><p>Unreleased games with a public demo on Steam.</p></div>
+    <div class="tile"><h3>June</h3><p>This is a separate event. Joining does not count as your Next Fest.</p></div>
+    <div class="tile"><h3>Why join</h3><p>More demos in one place means more players through the door, and more wishlists for everyone.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><time>Now</time><span>Sign-ups are open. The form below takes about two minutes.</span></li>
+    <li><time>Jan 17</time><span>Sign-ups close.</span></li>
+    <li><time>Jan 25</time><span>Have your demo build sent to Steam review by this date. Reviews are slow right now, so leave room.</span></li>
+    <li><time>Feb 8</time><span>The full lineup goes public and I send it to press and creators.</span></li>
+    <li><time>Feb 22</time><span>Doors open at 10 AM Pacific. Your demo should be live and stay playable all week.</span></li>
+    <li><time>Mar 1</time><span>Last day. I post a wrap-up with the numbers.</span></li>
+  </ol>
+  <p style="margin-top:22px">Every game gets a spot in the lineup on this site, with a link straight to its demo on Steam. I'm also applying for an event page on Steam itself. That part needs Valve's approval, so I can't promise it yet.</p>
+</section>
+
+<section id="rules">
+  <h2>Who can join</h2>
+  <ul class="rules">
+    <li>Your game is not released yet and has a Coming Soon page on Steam.</li>
+    <li>It has a public demo on Steam by February 22, playable for the whole week.</li>
+    <li>Games that were registered for the February Next Fest, or that launch before June 2027, come first.</li>
+    <li>The first edition is capped at 100 games.</li>
+    <li>I may turn down a game that breaks Steam's rules or a demo that doesn't run.</li>
+  </ul>
+</section>
+
+<section id="signup">
+  <h2>Sign up your demo</h2>
+  <form id="f" novalidate>
+    <div class="f"><label for="title">Game title</label><input id="title" name="title" type="text" required maxlength="120" autocomplete="off"></div>
+    <div class="f"><label for="url">Steam store page URL</label><input id="url" name="url" type="url" required placeholder="https://store.steampowered.com/app/..." inputmode="url"></div>
+    <div class="f"><label for="demo">Demo status</label>
+      <select id="demo" name="demo" required><option value="">Choose one</option><option>Live on Steam</option><option>In Steam review</option><option>Not submitted yet</option></select></div>
+    <div class="f"><label for="release">Planned release</label>
+      <select id="release" name="release" required><option value="">Choose one</option><option>March 2027</option><option>April 2027</option><option>May 2027</option><option>June 2027 or later</option><option>Not announced</option></select></div>
+    <div class="f"><label for="nf">Were you registered for the February 2027 Next Fest?</label>
+      <select id="nf" name="nf" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></div>
+    <div class="f"><label for="stream">Will you livestream during the week?</label>
+      <select id="stream" name="stream"><option value="">Choose one</option><option>Yes</option><option>Maybe</option><option>No</option></select></div>
+    <div class="f wide"><label for="pitch">One-sentence pitch</label><textarea id="pitch" name="pitch" required maxlength="140" rows="2"></textarea><span class="hint">Up to 140 characters. It goes next to your game in the lineup.</span></div>
+    <div class="f"><label for="tags">Genres or tags</label><input id="tags" name="tags" type="text" maxlength="80" placeholder="up to three"></div>
+    <div class="f"><label for="studio">Studio and country</label><input id="studio" name="studio" type="text" maxlength="120" placeholder="optional"></div>
+    <div class="f wide"><label for="email">Contact e-mail</label><input id="email" name="email" type="email" required autocomplete="email"><span class="hint">Used only to run the event and to write to you about it. Sign-ups are stored in Google Forms.</span></div>
+    <div class="f wide check"><input id="ok" name="ok" type="checkbox" required><label for="ok">I agree to my game being listed in the Plan B Festival lineup, on this site and on the event page on Steam if Valve approves it.</label></div>
+    <div class="hp" aria-hidden="true"><label for="site">Leave this empty</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit" id="send">Send sign-up</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<section id="discord">
+  <h2>Discord</h2>
+  <p>News, questions and a place to show your game. Come in even if you are still deciding.</p>
+  <p><a class="addr" href="https://discord.gg/y2Nup2UNYj" rel="noopener">discord.gg/y2Nup2UNYj</a></p>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>Is this an official Steam event?</summary><p>No. It is a community event that I run on my own. It is not affiliated with Valve.</p></details>
+  <details><summary>Who is behind it?</summary><p>An indie developer who had a demo lined up for February too. I get out of it what every participant gets: more players looking at upcoming demos. My own games get no special placement in the lineup.</p></details>
+  <details><summary>Can I still take part in the June Next Fest?</summary><p>Yes, as long as your game is still unreleased in June and you register with Valve as usual. Plan B Festival is a separate event.</p></details>
+  <details><summary>My demo isn't ready yet. Can I sign up?</summary><p>Yes. Pick "Not submitted yet" in the form. What matters is that the demo is live on Steam by February 22, so send the build to review early.</p></details>
+  <details><summary>Do I have to discount anything?</summary><p>No. It is a week of demos for upcoming games. Nothing is on sale.</p></details>
+  <details><summary>How do I reach you?</summary><p>Ask on the <a href="https://discord.gg/y2Nup2UNYj" rel="noopener">Discord</a> or write to <a href="mailto:pressanykey34@gmail.com">pressanykey34@gmail.com</a>.</p></details>
+</section>
+
+</main>
+
+<footer>
+  <div>
+    <p>Plan B Festival is a community week of demos for upcoming games on Steam. Discord: <a href="https://discord.gg/y2Nup2UNYj" rel="noopener">discord.gg/y2Nup2UNYj</a></p>
+    <p>Unofficial community event. Not affiliated with, endorsed or sponsored by Valve. Steam and Steam Next Fest are trademarks of Valve Corporation.</p>
+    <p>Typeface: Roboto Mono, Apache License 2.0.</p>
+  </div>
+</footer>
+
+<script>
+// Sign-ups are posted to a Google Form.
+var FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSfhOB27lK4OFkC3yspQK0sgIO91xFxgLccp6WA8ccpwMNjPiA/formResponse",
+  entry: { title: 1385711072, url: 1871400644, demo: 1694704135, release: 136011535, nf: 1256786793,
+           pitch: 1063772207, tags: 2139932559, email: 515672796, studio: 1807967777, ok: 1895017845, stream: 1303717734 }
+};
+(function () {
+  var f = document.getElementById("f"), msg = document.getElementById("msg"), btn = document.getElementById("send");
+  function show(kind, text) { msg.className = "msg " + kind; msg.textContent = text; }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (f.site.value) { return; }
+    var steam = /^https?:\/\/store\.steampowered\.com\/app\/\d+/i;
+    if (!f.checkValidity()) { show("err", "Something is missing. Check the fields marked by your browser and try again."); f.reportValidity(); return; }
+    if (!steam.test(f.url.value.trim())) { show("err", "The store link should look like https://store.steampowered.com/app/123456/"); f.url.focus(); return; }
+    var data = new URLSearchParams();
+    Object.keys(FORM.entry).forEach(function (k) {
+      var v = k === "ok" ? "Yes" : (f[k].value || "").trim();
+      if (v) { data.append("entry." + FORM.entry[k], v); }
+    });
+    btn.disabled = true; btn.textContent = "Sending...";
+    fetch(FORM.action, { method: "POST", mode: "no-cors", body: data })
+      .then(function () {
+        f.reset(); btn.disabled = false; btn.textContent = "Send sign-up";
+        show("ok", "Got it, thank you. I'll write to you from pressanykey34@gmail.com. If you hear nothing within a few days, e-mail me there. News and questions: discord.gg/y2Nup2UNYj");
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = "Send sign-up";
+        show("err", "That didn't go through. Try again in a moment, or e-mail pressanykey34@gmail.com.");
+      });
+  });
+})();
+</script>
+</body>
+</html>
